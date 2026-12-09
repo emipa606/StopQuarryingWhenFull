@@ -4,7 +4,6 @@ using Verse;
 
 namespace StopQuarryingWhenFull;
 
-[StaticConstructorOnStartup]
 internal class StopQuarryingWhenFullMod : Mod
 {
     /// <summary>

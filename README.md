@@ -1,18 +1,18 @@
 # [Stop Quarrying When Full (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3005989098)
 
-![Image](https://i.imgur.com/buuPQel.png)
+![Image](https://img.litet.net/logos/Info.png)
 
 Update of Ben Lubars mod https://steamcommunity.com/sharedfiles/filedetails/?id=2631408323
 
 - Removed HugsLib requirement
 
-![Image](https://i.imgur.com/pufA0kM.png)
+![Image](https://img.litet.net/logos/Notice.png)
 	
-![Image](https://i.imgur.com/Z4GOv8H.png)
+![Image](https://img.litet.net/logos/OriginalDescription.png)
 
 Stop pawns from quarrying when more than a certain percentage (75% by default) of the tiles have items on them.
 
-![Image](https://i.imgur.com/PwoNOj4.png)
+![Image](https://img.litet.net/logos/ReportingIssues.png)
 
 
 
@@ -26,4 +26,4 @@ Stop pawns from quarrying when more than a certain percentage (75% by default) o
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/StopQuarryingWhenFull?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3005989098) | tags:  automation,  limitation
+[![Image](https://img.shields.io/github/v/release/emipa606/StopQuarryingWhenFull?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3005989098) | automation, limitation

@@ -1,42 +1,57 @@
-# GitHub Copilot Instructions for RimWorld Modding Project
-
+# GitHub Copilot Instructions for Stop Quarrying When Full (Continued) Mod
 ## Mod Overview and Purpose
-
-The "Stop Quarrying When Full" mod is designed for RimWorld, a popular colony simulation game. Its primary purpose is to enhance the gameplay experience by improving a specific in-game mechanic: quarrying. The mod automatically stops colonists from quarrying when storage is full, preventing wasted effort and ensuring a more efficient resource collection and management system.
-
+Stop Quarrying When Full (Continued) is an update of Ben Lubars' mod that removes the HugsLib requirement. This mod prevents pawns from quarrying when more than a certain percentage (75% by default) of the tiles have items on them.
 ## Key Features and Systems
+The mod includes the following key features and systems:
 
-- **Automatic Quarry Management:** The mod introduces a mechanism to halt quarrying activities when the designated storage is full, ensuring that resources are not wasted due to lack of space.
-- **User Settings Integration:** Players can configure the mod's behavior through in-game settings, allowing customization to fit various play styles or colony needs.
-- **Inspection String Patches:** The mod provides detailed inspection strings for quarries, giving players clear feedback on the status of their mining operations.
+  * A settings window to adjust the percentage threshold for when quarrying should stop.
+  * A harmony patch to modify the behavior of the quarrying process.
+  * A postfix patch to get the inspect string of a quarry building.
 
 ## Coding Patterns and Conventions
+The mod follows the following coding patterns and conventions:
 
-- **Code Structure:** The project uses a combination of internal and public static classes to organize functionality based on purpose and accessibility.
-- **Naming Conventions:** Classes and methods utilize PascalCase, reflecting common C# conventions.
-- **Modular Design:** Each file is focused on a specific part of the mod's functionality, maintaining clarity and ease of maintenance.
+  * The mod is written in C# and uses the Harmony library for patching.
+  * The mod has a single XML file, `About.xml`, which includes metadata about the mod.
+  * The mod has five C# files, each containing a single class or method.
+  * The mod uses the `ExposeData` method to serialize and deserialize settings.
+  * The mod uses the `Prefix` and `Postfix` methods to modify the behavior of existing RimWorld code.
 
 ## XML Integration
-
-While the summary did not include specific XML integration aspects, standard XML practices in RimWorld modding may involve:
-
-- **Defining Custom Defs:** Ensure any new game objects or modifications are correctly defined in XML.
-- **Patching Existing Defs:** Use XML patch operations to modify existing game functionality in a non-destructive manner.
-
+The mod has a single XML file, `About.xml`, which includes metadata about the mod. This file is used by the RimWorld modding API to display information about the mod in the mod manager.
 ## Harmony Patching
-
-- The mod makes use of Harmony, a popular library for patching C# applications, to alter the game's behavior:
-  - **Class: `Building_Quarry_GetInspectString_Patch`:** Intercepts and modifies the inspection string for quarries.
-  - **Class: `WorkGiver_MineQuarry_JobOnThing_Patch`:** Influences the job assignments to consider storage capacity before allowing quarrying tasks.
-- Harmony allows for non-invasive changes to game code, providing a robust way to add or change game logic.
-
+The mod uses the Harmony library for patching. The `Harmony` method in the `StopQuarryingWhenFull.cs` file initializes the Harmony instance and applies the necessary patches.
 ## Suggestions for Copilot
+Here are some suggestions for using Copilot with this mod:
 
-To aid in development, Copilot could assist by:
+  * When working with Harmony patches, use the `Prefix` and `Postfix` methods to modify the behavior of existing RimWorld code.
+  * When working with settings, use the `ExposeData` method to serialize and deserialize settings.
+  * When working with XML, use the `About.xml` file to include metadata about the mod.
+  * Use Copilot to generate code snippets for Harmony patches, settings, and XML integration.
+  * Use Copilot to generate code for new features and systems, but make sure to review and test the generated code thoroughly.
 
-- **Generating Boilerplate Code:** Creating new classes or methods consistent with existing style and conventions.
-- **Writing Harmony Patches:** Offer templates for patching methods using Harmony, especially for common patterns like prefix, postfix, and transpiler methods.
-- **XML Template Generation:** Suggesting standard XML snippets for defining new game objects or modifying existing ones.
-- **Refactoring Suggestions:** Identifying opportunities for code simplification or performance improvement.
+By following these guidelines, you can use Copilot to efficiently develop and maintain the Stop Quarrying When Full (Continued) mod.
 
-By leveraging GitHub Copilot, developers can streamline the modding process, reduce repetitive tasks, and focus on creating unique and fun enhancements for RimWorld.
+## Project Solution Guidelines
+- Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
+- Use these in-solution XML files as the primary files for reference and modification.
+- The `.github/copilot-instructions.md` file is included in the solution under the `.github` solution folder, so it should be read/modified from within the solution instead of using paths outside the solution. Update this file once only, as it and the parent-path solution reference point to the same file in this workspace.
+- When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
+- In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
+- For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+
+
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+
